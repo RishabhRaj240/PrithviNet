@@ -1,0 +1,26 @@
+# https://supabase.com/docs/guides/cli/config
+project_id = "prithvinet"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+seed = "seed.sql"
+
+[studio]
+enabled = true
+port = 54323
+
+# Per-function config (verify_jwt belongs to each function, not [functions] globally)
+[functions.copilot-simulate]
+verify_jwt = true
+
+[functions.forecast-pm25]
+verify_jwt = true
